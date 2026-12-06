@@ -11,7 +11,8 @@ import java.util.Random;
  *
  * <p>Image size and number of classes are read from the data, so the same program
  * runs unchanged on other datasets saved under the same file names.
- * Hyperparameters were chosen on the validation split only (see {@code experiments.md}).
+ * Hyperparameters were chosen on the validation split only; the test set is read
+ * after training and used only to write its predictions.
  *
  * @author Alejandro Rafael Bordón Duarte (UČO 596461)
  * @author Héctor Balbastre Aparisi (UČO 596434)
