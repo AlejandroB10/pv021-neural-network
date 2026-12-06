@@ -1,4 +1,4 @@
-596461 Alejandro Bordón  |  <UČO del compañero> <nombre>
+596461 Alejandro Rafael Bordón Duarte  |  596434 Héctor Balbastre Aparisi
 ## PV021 project -- Deep Learning from Scratch
 
 ### DEADLINE
@@ -50,11 +50,6 @@ Sunday 6. 12. 2026 23:59 (December 6th)
     forbidden and will result in failure. (Low-level math operations: sqrt,
     exp, log, rand... and libraries like `<algorithm>` or `<iostream>` are
     fine)
-  - NEW: AI assistance is not strictly forbidden (we know we would be unable to enforce such a prohibition), but it is highly recommended to implement maximum of the project on your own. The aim of the project is to understand low-level principles of neural network operation. You need productive struggle to learn. You don't learn anything by outsourcing the task from AI.
-  - NEW: AI tools may be used to analyse your code
-  - NEW: The evaluation process is finished by a personal consultation. To pass the project, you have to be able to:
-    - explain any part of your code,
-    - make minor modifications if requested.
 
 ### DATASET
 Fashion MNIST (https://arxiv.org/pdf/1708.07747.pdf) - a modern version of a
