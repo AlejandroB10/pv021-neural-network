@@ -13,9 +13,7 @@ public class GradientCheckTest {
   }
 
   static void check(String name, Network net, double[] x, double[] d) {
-    // STEP 2. Fill every weight matrix l with random values in [-1, 1).
-    //   A matrix has the same size as gradients[l] (created by the constructor),
-    //   so use new double[net.gradients[l].length], fill it, then setWeights(l, ...).
+    // Random weights in [-1, 1); each matrix has the same size as gradients[l].
     Random rnd = new Random(42);
     for (int l = 0; l < net.weights.length; l++) {
       double[] w = new double[net.gradients[l].length];
@@ -25,29 +23,26 @@ public class GradientCheckTest {
       net.setWeights(l, w);
     }
 
-    // STEP 4. forward(x) then backward(d): gradients now holds backprop's answer.
+    // Backprop's answer, kept in gradients during the whole loop below.
     net.forward(x);
     net.backward(d);
 
-    // STEP 5. For every matrix l and every cell k:
-    //   save the weight, set it to w + h -> E+, set it to w - h -> E-, restore it,
-    //   numeric = (E+ - E-) / (2h), and compare it with gradients[l][k].
-    //   error() runs forward, which overwrites outputs but never gradients,
-    //   so backprop's answer stays intact during the whole loop.
+    // Central difference for every weight. error() runs forward, which overwrites
+    // outputs but never gradients, so backprop's answer is not disturbed.
     double h = 1e-5;
     for (int l = 0; l < net.weights.length; l++) {
       for (int k = 0; k < net.weights[l].length; k++) {
         double old = net.weights[l][k];
 
-        net.weights[l][k] = old + h;          // A: E(w + h)
+        net.weights[l][k] = old + h;          // E(w + h)
         double ePlus = net.error(x, d);
 
-        net.weights[l][k] = old - h;          // B: E(w - h)
+        net.weights[l][k] = old - h;          // E(w - h)
         double eMinus = net.error(x, d);
 
-        net.weights[l][k] = old;              // C: restore, the next weight needs the original net
+        net.weights[l][k] = old;              // restore before checking the next weight
 
-        double numeric = (ePlus - eMinus) / (2 * h);   // D: central difference
+        double numeric = (ePlus - eMinus) / (2 * h);
         Check.close(name + " l=" + l + " k=" + k, numeric, net.gradients[l][k], 1e-6);
       }
     }

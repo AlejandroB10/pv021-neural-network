@@ -41,5 +41,6 @@ done < <(find test -name '*Test.java' | sort)
 
 if [ "$ran" -eq 0 ]; then
     echo "No test classes found (files named *Test.java under test/)"
+    exit 1
 fi
 exit "$status"
