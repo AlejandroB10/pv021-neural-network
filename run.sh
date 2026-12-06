@@ -9,8 +9,15 @@ echo "#################"
 echo "    COMPILING    "
 echo "#################"
 
-# Aura: if javac is missing or older than 17, load a JDK module here, e.g.
-#   module add <jdk module>      (list them with: module avail 2>&1 | grep -i jdk)
+# Aura has only a Java runtime by default, so javac comes from a JDK module.
+# A non-login shell does not define `module`, so /etc/profile is loaded first.
+# Machines that already have javac skip this block.
+if ! command -v javac >/dev/null 2>&1; then
+  set +eu                    # system profile scripts are not written for -e / -u
+  source /etc/profile
+  module add jdk-21
+  set -eu
+fi
 javac -version
 
 rm -rf build/main
