@@ -13,7 +13,7 @@ public class XorTest {
 
     // Two hidden neurons are enough for XOR in theory, but with 2 or 3 the
     // training gets stuck for seed 2 (local minimum or flat region, slides 113 and 116).
-    // Four hidden neurons learn XOR for every allowed seed.
+    // Four hidden neurons learn XOR for every allowed seed (0, 1, 2, 3, 42); this test runs 42.
     Network net = new Network(2, 4, 1);
 
     // Random initial weights in [-1, 1).

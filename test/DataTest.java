@@ -11,7 +11,7 @@ public class DataTest {
     Check.isTrue("60000 labels", y.length == 60000);
     Check.isTrue("784 pixels per image", X[0].length == 784 && X[59999].length == 784);
 
-    // Known raw values of the first image: pixel 0 is 0, pixel 88 is 4, pixel 94 is 62.
+    // Raw values of the first image, read from the CSV: pixel 0 is 0, pixel 88 is 4, pixel 94 is 62.
     Check.close("pixel 0 = 0/255", 0.0, X[0][0], 1e-12);
     Check.close("pixel 88 = 4/255", 4 / 255.0, X[0][88], 1e-12);
     Check.close("pixel 94 = 62/255", 62 / 255.0, X[0][94], 1e-12);
